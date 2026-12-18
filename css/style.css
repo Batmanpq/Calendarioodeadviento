@@ -1,0 +1,593 @@
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #4a0e23,
+        #8b2445,
+        #b84b68
+    );
+
+    color: white;
+
+    text-align: center;
+
+    min-height: 100vh;
+}
+
+/* ENCABEZADO */
+
+header {
+    padding: 50px 20px 30px;
+}
+
+.corazon {
+    font-size: 55px;
+    animation: latido 1.5s infinite;
+}
+
+h1 {
+    font-size: 45px;
+    color: #ffe3a3;
+    margin: 15px 0;
+}
+
+header h2 {
+    font-size: 23px;
+    color: #ffe6ec;
+    margin-bottom: 25px;
+}
+
+.descripcion {
+    max-width: 600px;
+    margin: auto;
+
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: #fff0f3;
+}
+
+.instrucciones {
+    margin-top: 25px;
+    color: #ffe3a3;
+    font-size: 17px;
+}
+
+/* TÍTULO */
+
+.titulo-calendario {
+    margin-top: 25px;
+    margin-bottom: 20px;
+
+    color: #ffe3a3;
+}
+
+/* CALENDARIO */
+
+.calendario {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+
+    max-width: 850px;
+
+    margin: 20px auto 50px;
+
+    padding: 20px;
+}
+
+/* REGALOS */
+
+.dia {
+    height: 140px;
+
+    border-radius: 20px;
+
+    border: 2px solid #f8dba2;
+
+    background: linear-gradient(
+        145deg,
+        #ffe7eb,
+        #f5b7c6
+    );
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #81243f;
+
+    font-size: 26px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow: 0 8px 20px #0003;
+}
+
+/* REGALOS BLOQUEADOS */
+
+.dia.bloqueado {
+    background: #633b4a;
+
+    color: #c7a8b3;
+
+    opacity: 0.75;
+
+    cursor: not-allowed;
+
+    border-color: #987381;
+}
+
+/* REGALO DISPONIBLE */
+
+.dia.disponible {
+    background: linear-gradient(
+        145deg,
+        #ffe3a3,
+        #f4bd68
+    );
+
+    border: 3px solid white;
+
+    animation: brillo 2s infinite;
+}
+
+.dia.disponible:hover {
+    transform: scale(1.08);
+}
+
+/* REGALOS ABIERTOS */
+
+.dia.abierto {
+    background: #ffd8e2;
+
+    color: #a32753;
+
+    border-color: #fff;
+}
+
+.icono {
+    font-size: 38px;
+}
+
+/* VENTANA MODAL */
+
+.modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: #000b;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    z-index: 100;
+}
+
+/* CARTA */
+
+.modal-contenido {
+    width: 100%;
+    max-width: 450px;
+
+    max-height: 85vh;
+    overflow-y: auto;
+
+    background: #fff6ef;
+
+    color: #79213e;
+
+    padding: 40px 30px;
+
+    border-radius: 25px;
+
+    border: 4px solid #eac68a;
+
+    box-shadow: 0 10px 40px #0005;
+
+    animation: aparecer 0.5s ease;
+}
+
+.decoracion {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.modal-contenido h2 {
+    color: #b32d57;
+    margin-bottom: 20px;
+}
+
+#mensaje {
+    font-size: 19px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* BOTÓN */
+
+.boton-cerrar {
+    margin-top: 30px;
+
+    background: #a52c54;
+
+    border: none;
+
+    color: white;
+
+    padding: 14px 22px;
+
+    border-radius: 25px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.boton-cerrar:hover {
+    background: #7a1839;
+}
+
+button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* ANIMACIONES */
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes brillo {
+    0%, 100% {
+        box-shadow: 0 0 10px #ffe3a3;
+    }
+
+    50% {
+        box-shadow: 0 0 25px #ffe3a3;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    color: #ffe3a3;
+    line-height: 2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .descripcion {
+        font-size: 16px;
+    }
+
+    .calendario {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .dia {
+        height: 105px;
+        font-size: 22px;
+    }
+
+    .icono {
+        font-size: 30px;
+    }
+
+    .modal-contenido {
+        padding: 30px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==================================
+   ANIMACIONES DEL CALENDARIO
+================================== */
+
+
+/* SOBRE ANIMADO */
+
+.sobre {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.sobre-icono {
+    font-size: 75px;
+
+    animation: abrirSobre 1.2s ease;
+}
+
+@keyframes abrirSobre {
+
+    0% {
+        transform: scale(0) rotate(-20deg);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.3) rotate(10deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+
+}
+
+
+/* APARICIÓN DE LA CARTA */
+
+.modal-contenido {
+    animation: cartaMagica 0.8s ease;
+
+    position: relative;
+}
+
+@keyframes cartaMagica {
+
+    0% {
+        opacity: 0;
+        transform: translateY(100px) scale(0.5);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.05);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* MENSAJE */
+
+#mensaje {
+    animation: aparecerTexto 1.5s ease;
+
+    white-space: pre-line;
+}
+
+@keyframes aparecerTexto {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==================================
+   FOTOGRAFÍAS
+================================== */
+
+.contenedor-imagen {
+    display: none;
+
+    margin-top: 25px;
+
+    animation: aparecerFoto 1.2s ease;
+}
+
+.contenedor-imagen img {
+    width: 100%;
+
+    max-width: 320px;
+
+    border-radius: 18px;
+
+    border: 5px solid white;
+
+    box-shadow: 0 8px 25px #0003;
+
+    transition: transform 0.4s;
+}
+
+.contenedor-imagen img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+@keyframes aparecerFoto {
+
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+}
+
+
+/* ==================================
+   REPRODUCTOR DE MÚSICA
+================================== */
+
+.contenedor-musica {
+    display: none;
+
+    margin-top: 25px;
+
+    background: #ffe4ed;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    border: 2px solid #e9b6c6;
+}
+
+.contenedor-musica p {
+    margin-bottom: 15px;
+
+    color: #a52c54;
+
+    font-size: 18px;
+}
+
+.contenedor-musica audio {
+    width: 100%;
+    max-width: 320px;
+}
+
+#aviso-media {
+    color: #8b2445;
+    margin-top: 12px;
+}
+
+
+/* ==================================
+   CORAZONES FLOTANTES
+================================== */
+
+#efectos {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 200;
+}
+
+.corazon-flotante {
+    position: absolute;
+
+    bottom: -40px;
+
+    font-size: 25px;
+
+    animation: flotarCorazon 3s ease-out forwards;
+}
+
+@keyframes flotarCorazon {
+
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+
+}
+
+
+/* ==================================
+   EFECTO DE REGALO DISPONIBLE
+================================== */
+
+.dia.disponible {
+    animation: regaloMagico 2s infinite;
+}
+
+@keyframes regaloMagico {
+
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 0 10px #ffe3a3;
+    }
+
+    50% {
+        transform: translateY(-7px);
+        box-shadow: 0 0 25px #ffd16b;
+    }
+
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sobre-icono,
+    .modal-contenido,
+    #mensaje,
+    .contenedor-imagen,
+    .corazon-flotante,
+    .dia.disponible {
+        animation: none !important;
+    }
+
+}

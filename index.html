@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 Días Contigo ❤️</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="corazon">❤️</div>
+
+        <h1>24 Días Contigo</h1>
+
+        <h2>Nuestro Calendario de Adviento 🎄</h2>
+
+        <p class="descripcion">
+            Mi amor, preparé este pequeño rincón
+            especialmente para ti.
+
+            Durante estos 24 regalos descubrirás
+            pequeñas razones por las que eres
+            tan especial para mí.
+
+            Cada sorpresa está hecha con muchísimo amor.
+        </p>
+
+        <p class="instrucciones">
+            💌 Abre los regalos en orden y descubre
+            lo que mi corazón tiene preparado para ti.
+        </p>
+
+    </header>
+
+    <main>
+
+        <h2 class="titulo-calendario">
+            🎁 Tus 24 sorpresas 🎁
+        </h2>
+
+        <div class="calendario" id="calendario"></div>
+
+    </main>
+
+<!-- EFECTOS DE CORAZONES -->
+
+<div id="efectos" aria-hidden="true"></div>
+
+
+<!-- VENTANA DE REGALO -->
+
+<div class="modal" id="modal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="titulo">
+
+    <div class="modal-contenido">
+
+        <!-- SOBRE ANIMADO -->
+
+        <div class="sobre">
+
+            <div class="sobre-icono">
+                💌
+            </div>
+
+        </div>
+
+        <!-- TÍTULO -->
+
+        <h2 id="titulo"></h2>
+
+        <!-- MENSAJE ROMÁNTICO -->
+
+        <p id="mensaje"></p>
+
+
+        <!-- FOTOGRAFÍA -->
+
+        <div id="contenedor-imagen"
+             class="contenedor-imagen">
+
+            <img
+                id="imagen-regalo"
+                src=""
+                alt="Nuestro recuerdo especial"
+            >
+
+        </div>
+
+
+        <!-- CANCIÓN -->
+
+        <div id="contenedor-musica"
+             class="contenedor-musica">
+
+            <p>🎵 Una canción para ti ❤️</p>
+
+            <audio
+                id="audio-regalo"
+                controls
+                preload="none">
+            </audio>
+
+        </div>
+
+        <!-- MENSAJE DE ERROR MULTIMEDIA -->
+
+        <p id="aviso-media" role="status"></p>
+
+
+        <!-- BOTÓN -->
+
+        <button
+            id="cerrar"
+            class="boton-cerrar">
+
+            Guardar este recuerdo ❤️
+
+        </button>
+
+    </div>
+
+</div>
+
+    <footer>
+
+        <p>
+            De mi corazón para el tuyo ❤️
+        </p>
+
+        <p>
+            Feliz Navidad, mi amor 🎄
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
